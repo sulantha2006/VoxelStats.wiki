@@ -83,6 +83,7 @@ This is an ongoing project. Please report errors in [https://github.com/sulantha
 * Only for `VoxelStatsGLM` and `VoxelStatsGLME`; `distribution = 'binomial';` This is used to specify the distribution of the respose variable. 
 
 4. Run the analysis
+
 * All 4 commands have multiple outputs. Main output is the `c_struct` data structure which contains the statistical results from the analysis. 
 * `c_struct` - Contains the statistical results from the analysis. 
 * `slices_p` - Total number of slices in the mask file. 
