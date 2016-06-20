@@ -1,4 +1,6 @@
-Running a Voxel-wise general/generalized regression analysis with VoxelStats can be done either by using the supplied GUI or using Matlab commands. This is an ongoing project. Please report errors in [https://github.com/sulantha2006/VoxelStats/issues](https://github.com/sulantha2006/VoxelStats/issues)
+Running a Voxel-wise general/generalized regression analysis with VoxelStats can be done either by using the supplied GUI or using Matlab commands. 
+
+This is an ongoing project. Please report errors in [https://github.com/sulantha2006/VoxelStats/issues](https://github.com/sulantha2006/VoxelStats/issues)
 
 #### Initial requirements. ####
 * AT present, VoxelStats supports only 3D volumetric images. Also, requires a mask file within which the analysis is run. This mask file and all the 3D volumetric variable used in the analysis need to share the same image resolution (number of voxels in each dimension).
