@@ -85,16 +85,16 @@ This is an ongoing project. Please report errors in [https://github.com/sulantha
 
 * `categorical_vars = {'D'};` - List the categorical variable in the model. If you dont have any categorical variable, set it as `categorical_vars = {''};`. With mixed effects models, you cannot include this. So, for if you use either `VoxelStatsLME` or `VoxelStatsGLME`, caterogical values variable MUST be as follows. `categorical_vars = {''};`.
 
-* `include_string = 'mdt.E == 1';` This is used to subset the data set used in the analysis. For more complex exmaples, see section 2.1 above. If you do not want to subset your data set, pass an empty string to it. `include_string = '';`. If you want to subset using a string column, the following format mus tbe followed. `include_string = 'strcmp(mdt.D, ''A'')'`.
+* `include_string = 'mdt.E == 1';` This is used to subset the data set used in the analysis. For more complex examples, see section 2.1 above. If you do not want to subset your data set, pass an empty string to it. `include_string = '';`. If you want to subset using a string column, the following format must be followed. `include_string = 'strcmp(mdt.D, ''A'')'`.
 
-* `multi_var_operations = containers.Map('B_nifti','*(-1)');`. This can be used to perform any mathematical operation on the volumetric images in the analysis prior to the statistical analysis. This is useful when the desired relationship between the outcome and the variables are inveresed and the interpretation of the results becomes challenging. If you do not want to perform any operations, you do not need to include this argument. 
+* `multi_var_operations = containers.Map('B_nifti','*(-1)');`. This can be used to perform any mathematical operation on the volumetric images in the analysis prior to the statistical analysis. This is useful when the desired relationship between the outcome and the variables are inverted and the interpretation of the results becomes challenging. If you do not want to perform any operations, you do not need to include this argument. 
 
-* Only for `VoxelStatsGLM` and `VoxelStatsGLME`; `distribution = 'binomial';` This is used to specify the distribution of the respose variable. 
+* Only for `VoxelStatsGLM` and `VoxelStatsGLME`; `distribution = 'binomial';` This is used to specify the distribution of the response variable. 
 
 ###### Run the analysis ######
 
 * All 4 commands have multiple outputs. Main output is the `c_struct` data structure which contains the statistical results from the analysis. 
-* `c_struct` - Contains the statistical results from the analysis. 
+* `c_struct` - Contains the statistical results from the analysis. At the moment, this contains two structures `tValues` and `eValues`, containing the t-statistical significance results and the variable estimates. Each of these two structures contain matrices for each of the resulting variables in the regression model. 
 * `slices_p` - Total number of slices in the mask file. 
 * `image_height_p` - Image height in voxels. 
 * `image_width_p` - Image width in voxels. 
@@ -102,3 +102,15 @@ This is an ongoing project. Please report errors in [https://github.com/sulantha
 * `voxel_num` - Total number of voxels in the mask. 
 * `df` - Degrees of freedom in the analysis. 
 * `voxel_dims` - Image steps in the mask. 
+
+Voxel-wise linear regression can be run as 
+`[c_struct, slices_p, image_height_p, image_width_p, coeff_vars, voxel_num, df, voxel_dims] =  VoxelStatsLM(image_type, string_model, data_file, mask_file, multi_value_variables, categorical_vars, include_string, multi_var_operations);`
+
+##### 3.2 Saving results #####
+
+Depending on the file type two functions are available; `VoxelStatsWriteNifti` and `VoxelStatsWriteMinc`. 
+Both of these functions need three main arguments. 
+* `data` - This is the result output from the statistical analysis for ONE variable. If you need the t-statistics from variable `B_nifti`;
+    `data = c_struct.tValues.B_nifti;`
+* `filename` - This is the name of the file the result is written to. Must follow the file type extension. 
+* `ref_file` - This is a volumetric file from where the image dimesions are taken. This MUST share the same voxel dimensions. To avoid problems, it is ADVISED to use the same mask file used in the analysis. 
