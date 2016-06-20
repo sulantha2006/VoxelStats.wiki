@@ -81,8 +81,8 @@ This is an ongoing project. Please report errors in [https://github.com/sulantha
 * `include_string = 'mdt.E == 1';` This is used to subset the data set used in the analysis. For more complex exmaples, see section 2.1 above. If you do not want to subset your data set, pass an empty string to it. `include_string = '';`. If you want to subset using a string column, the following format mus tbe followed. `include_string = 'strcmp(mdt.D, ''A'')'`.
 * `multi_var_operations = containers.Map('B_nifti','*(-1)');`. This can be used to perform any mathematical operation on the volumetric images in the analysis prior to the statistical analysis. This is useful when the desired relationship between the outcome and the variables are inveresed and the interpretation of the results becomes challenging. If you do not want to perform any operations, you do not need to include this argument. 
 * Only for `VoxelStatsGLM` and `VoxelStatsGLME`; `distribution = 'binomial';` This is used to specify the distribution of the respose variable. 
-4. Run the analysis
 
+4. Run the analysis
 * All 4 commands have multiple outputs. Main output is the `c_struct` data structure which contains the statistical results from the analysis. 
 * `c_struct` - Contains the statistical results from the analysis. 
 * `slices_p` - Total number of slices in the mask file. 
