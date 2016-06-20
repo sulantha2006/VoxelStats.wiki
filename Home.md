@@ -5,6 +5,8 @@ Mathotaarachchi, S., Wang, S., Shin, M., Pascoal, T.A., Andrea, L., Kang, M.S., 
 
 Publication : [VoxelStats: A MATLAB Package for Multi-Modal Voxel-Wise Brain Image Analysis](http://journal.frontiersin.org/article/10.3389/fninf.2016.00020/full)
 
+This is an ongoing project. Please report errors in [https://github.com/sulantha2006/VoxelStats/issues](https://github.com/sulantha2006/VoxelStats/issues)
+
     VoxelStats - A MATLAB package for multi-modal voxel-wise brain image analysis. 
          COPYRIGHT:     Copyright 2015  Sulantha Mathotaarachchi
                         Translational Neuroimaging Laboratory,
