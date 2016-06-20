@@ -68,7 +68,9 @@ This is an ongoing project. Please report errors in [https://github.com/sulantha
 
     `addpath(genpath(<path to VoxelStats>));`
 2. To run general/generalized regression analysis VoxelStats provides 4 main functions. `VoxelStatsLM` - voxel-wise linear regression, `VoxelStatsLME` - voxel-wise mixed effects regression, `VoxelStatsGLM` - voxel-wise generalized linear regression, `VoxelStatsGLME` - voxel-wise generalized mixed effects linear regression. 
+
 3. Set up arguments. 
+
 * These functions need a number of arguments to be passed to them. To increase the readability we will define them before running the functions. 
 * `image_type = 'nifti';` - This can be either `'nifti'` or `'minc'`
 * `string_model = 'A_nifti ~ B_nifti + C + D';`
@@ -81,6 +83,7 @@ This is an ongoing project. Please report errors in [https://github.com/sulantha
 * Only for `VoxelStatsGLM` and `VoxelStatsGLME`; `distribution = 'binomial';` This is used to specify the distribution of the respose variable. 
 
 4. Run the analysis
+
 * All 4 commands have multiple outputs. Main output is the `c_struct` data structure which contains the statistical results from the analysis. 
 * `c_struct` - Contains the statistical results from the analysis. 
 * `slices_p` - Total number of slices in the mask file. 
