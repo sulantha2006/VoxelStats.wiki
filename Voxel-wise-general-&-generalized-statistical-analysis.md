@@ -57,7 +57,36 @@ This is an ongoing project. Please report errors in [https://github.com/sulantha
 
 ###### 2.3.1 Steps ######
 
-1. Select the type of result you would like to visualize or save. If you ran the RFT correction, you would see a new entry `tvalues_RFT`. `eValues` indicate the estimates for the variable. `tvalues` are the uncorrected statistical significance. 
+1. Select the type of result you would like to visualize or save. If you ran the RFT correction, you would see a new entry `tvalues_RFT`. `eValues` indicate the estimates for the variable. `tValues` are the uncorrected statistical significance. 
 2. Select the variable. 
-3. Only for glass brain visualiazation. Choose the template file you want to overlay the result on top of. This must share the same voxel dimensions as mentioned above. Not needed to save the result to the disk. 
+3. Only for glass brain visualization. Choose the template file you want to overlay the result on top of. This must share the same voxel dimensions as mentioned above. Not needed to save the result to the disk. 
 
+#### 3. Steps with Matlab commands ####
+##### 3.1 Running the analysis #####
+
+1. Adding the VoxelStats library to Matlab path. This can be done using the following command. 
+
+    `addpath(genpath(<path to VoxelStats>));`
+2. To run general/generalized regression analysis VoxelStats provides 4 main functions. `VoxelStatsLM` - voxel-wise linear regression, `VoxelStatsLME` - voxel-wise mixed effects regression, `VoxelStatsGLM` - voxel-wise generalized linear regression, `VoxelStatsGLME` - voxel-wise generalized mixed effects linear regression. 
+3. Set up arguments. 
+* These functions need a number of arguments to be passed to them. To increase the readability we will define them before running the functions. 
+* `image_type = 'nifti';` - This can be either `'nifti'` or `'minc'`
+* `string_model = 'A_nifti ~ B_nifti + C + D';`
+* `data_file = '/data/VS/VoxelStatsTestData/CSV/DataSet.csv';`
+* `mask_file = '/data/VS/VoxelStatsTestData/Mask/BrainMask.nii';`
+* `multi_value_variables = {'A_nifti', 'B_nifti'};`
+* `categorical_vars = {'D'};` - List the categorical variable in the model. If you dont have any categorical variable, set it as `categorical_vars = {''};`. With mixed effects models, you cannot include this. So, for if you use either `VoxelStatsLME` or `VoxelStatsGLME`, caterogical values variable MUST be as follows. `categorical_vars = {''};`
+* `include_string = 'mdt.E == 1';` This is used to subset the data set used in the analysis. For more complex exmaples, see section 2.1 above. If you do not want to subset your data set, pass an empty string to it. `include_string = '';`. If you want to subset using a string column, the following format mus tbe followed. `include_string = 'strcmp(mdt.D, ''A'')'`.
+* `multi_var_operations = containers.Map('B_nifti','*(-1)');`. This can be used to perform any mathematical operation on the volumetric images in the analysis prior to the statistical analysis. This is useful when the desired relationship between the outcome and the variables are inveresed and the interpretation of the results becomes challenging. If you do not want to perform any operations, you do not need to include this argument. 
+* Only for `VoxelStatsGLM` and `VoxelStatsGLME`; `distribution = 'binomial';` This is used to specify the distribution of the respose variable. 
+
+4. Run the analysis
+* All 4 commands have multiple outputs. Main output is the `c_struct` data structure which contains the statistical results from the analysis. 
+* `c_struct` - Contains the statistical results from the analysis. 
+* `slices_p` - Total number of slices in the mask file. 
+* `image_height_p` - Image height in voxels. 
+* `image_width_p` - Image width in voxels. 
+* `coeff_vars` - Variable names in the anlaysis. 
+* `voxel_num` - Total number of voxels in the mask. 
+* `df` - Degrees of freedom in the analysis. 
+* `voxel_dims` - Image steps in the mask. 
