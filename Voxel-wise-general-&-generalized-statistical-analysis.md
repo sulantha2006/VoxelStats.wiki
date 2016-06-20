@@ -56,6 +56,7 @@ This is an ongoing project. Please report errors in [https://github.com/sulantha
 * Results visualization and saving to file can be done in the 'Write Results' section. 
 
 Steps
+
 1. Select the type of result you would like to visualize or save. If you ran the RFT correction, you would see a new entry `tvalues_RFT`. `eValues` indicate the estimates for the variable. `tvalues` are the uncorrected statistical significance. 
 2. Select the variable. 
 3. Only for glass brain visualiazation. Choose the template file you want to overlay the result on top of. This must share the same voxel dimensions as mentioned above. Not needed to save the result to the disk. 
