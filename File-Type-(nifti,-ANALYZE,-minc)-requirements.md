@@ -1,3 +1,5 @@
+This is an ongoing project. Please report errors in [https://github.com/sulantha2006/VoxelStats/issues](https://github.com/sulantha2006/VoxelStats/issues)
+
 ### Nifti & ANALYZE ###
 * Both these file types do not need any additional requirements. 
 
