@@ -40,7 +40,8 @@ Running a Voxel-wise general/generalized regression analysis with VoxelStats can
 
     `A_nifti, B_nifti`
 10. If you have categorical variables include them here (ONLY the variable used in the analysis/model). This option does not work with  'Mixed effects models' and may cause errors if used. Please clear the contents if you are using a mixed effects design prior to running the analysis.
-11. Tick if you are using a mixed effects model. 
-12. Click Run!!! (See Matlab command output for any errors.)
+11. For GLM only. Select the distribution of the response (Y) variable. 
+12. Tick if you are using a mixed effects model. 
+13. Click Run!!! (See Matlab command output for any errors.)
 
 
