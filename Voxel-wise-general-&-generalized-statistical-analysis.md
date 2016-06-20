@@ -55,7 +55,7 @@ This is an ongoing project. Please report errors in [https://github.com/sulantha
 ##### Saving and visualizing results #####
 * Results visualization and saving to file can be done in the 'Write Results' section. 
 
-Steps
+###### Steps ######
 
 1. Select the type of result you would like to visualize or save. If you ran the RFT correction, you would see a new entry `tvalues_RFT`. `eValues` indicate the estimates for the variable. `tvalues` are the uncorrected statistical significance. 
 2. Select the variable. 
