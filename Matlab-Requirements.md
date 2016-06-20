@@ -1,4 +1,5 @@
 #### VoxelStats have been developed with Matlab 2015a. It has not been tested with any versions prior to this. ####
+This is an ongoing project. Please report errors in [https://github.com/sulantha2006/VoxelStats/issues](https://github.com/sulantha2006/VoxelStats/issues)
 
 ### Required Toolboxes - ###
 * Statistics and machine learning toolbox - for Statistical analysis
