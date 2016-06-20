@@ -2,7 +2,7 @@ Running a Voxel-wise general/generalized regression analysis with VoxelStats can
 
 This is an ongoing project. Please report errors in [https://github.com/sulantha2006/VoxelStats/issues](https://github.com/sulantha2006/VoxelStats/issues)
 
-#### Initial requirements. ####
+#### 1. Initial requirements. ####
 * AT present, VoxelStats supports only 3D volumetric images. Also, requires a mask file within which the analysis is run. This mask file and all the 3D volumetric variable used in the analysis need to share the same image resolution (number of voxels in each dimension).
 * Requires a CSV file including all the information that will be used in the analysis. This MUST be comma separated and MUST contain the column headers. Also, this file MUST NOT contain quotation (") to indicate strings. Also, it is advised NOT TO USE spaces in column names or in variables. 
 * Sample CSV file
@@ -10,8 +10,8 @@ This is an ongoing project. Please report errors in [https://github.com/sulantha
  ![](https://github.com/sulantha2006/VoxelStats/blob/master/Wiki/Table.png)
 
 
-#### Steps with GUI ####
-##### Running the analysis #####
+#### 2. Steps with GUI ####
+##### 2.1 Running the analysis #####
 1. Adding the VoxelStats library to Matlab path. This can be done using the following command. 
 
     `addpath(genpath(<path to VoxelStats>));`
@@ -46,16 +46,16 @@ This is an ongoing project. Please report errors in [https://github.com/sulantha
 11. For GLM only. Select the distribution of the response (Y) variable. 
 12. Tick if you are using a mixed effects model. 
 
-##### RFT based multiple comparison correction #####
+##### 2.2 RFT based multiple comparison correction #####
 * When the analysis is completed, the Search Vol, Voxel Num, Degrees of freedom (DF) will be automatically filled based on the information extracted from the mask file used and the analysis design. However, the user can modify these values if need to be. 
 * Enter the Full Width Half Maximum you used in the images. This should be calculated based on the scanner parameters and the additional blurring performed on the images prior to the analysis. 
 * Cluster threshold is set at 0.001. This threshold will be used to threshold the statistical images before forming clusters. **Currently, It is advised not to modify this value.** User will be given more ability to modify this value in a future release. 
 * The RFT corrected result will also be available to view or save in the 'Write Results' section. 
 
-##### Saving and visualizing results #####
+##### 2.3 Saving and visualizing results #####
 * Results visualization and saving to file can be done in the 'Write Results' section. 
 
-###### Steps ######
+###### 2.3.1 Steps ######
 
 1. Select the type of result you would like to visualize or save. If you ran the RFT correction, you would see a new entry `tvalues_RFT`. `eValues` indicate the estimates for the variable. `tvalues` are the uncorrected statistical significance. 
 2. Select the variable. 
