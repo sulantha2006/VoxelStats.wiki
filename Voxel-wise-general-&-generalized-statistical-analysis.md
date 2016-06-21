@@ -47,9 +47,9 @@ This is an ongoing project. Please report errors in [https://github.com/sulantha
 12. Tick if you are using a mixed effects model. 
 
 ##### 2.2 RFT based multiple comparison correction #####
-* When the analysis is completed, the Search Vol, Voxel Num, Degrees of freedom (DF) will be automatically filled based on the information extracted from the mask file used and the analysis design. However, the user can modify these values if need to be. 
+* When the analysis is completed, the Search Vol, Voxel Num, Degrees of freedom (DF) will be automatically filled based on the information extracted from the mask file used and the analysis design. However, the user can modify these values if need to be. **The Search Volume is calculated as Voxel Num * Step Size. **
 * Enter the Full Width Half Maximum you used in the images. This should be calculated based on the scanner parameters and the additional blurring performed on the images prior to the analysis. 
-* Cluster threshold is set at 0.001. This threshold will be used to threshold the statistical images before forming clusters. **Currently, It is advised not to modify this value.** User will be given more ability to modify this value in a future release. 
+* Cluster threshold is set at p < 0.001. This threshold will be used to calculate the significant cluster size. Initial cluster forming will be done with p < 0.05. **Currently, It is advised not to modify these values.** User will be given more ability to modify this value in a future release. 
 * The RFT corrected result will also be available to view or save in the 'Write Results' section. 
 
 ##### 2.3 Saving and visualizing results #####
@@ -122,5 +122,17 @@ Visualizing using the glass brain like plot can be done using the function `Voxe
 * The template file to be overlayed on - this MUST share the same voxel dimensions. 
 * image type - which is either `nifti` or `minc`
 
+##### 3.4 Multiple comparisons correction #####
 
+You can perform cluster based multiple comparisons correction using the function `VoxelStatsDoRFT`. 8 arguments need to be passed to this function. However, most of them are outputs or can be calculated from the outputs of the analyses functions.
 
+* `stats_mat` - Results matrix from the result (`c_struct.tValues.B_nifti`) 
+* `image_dims` - Image dimensions. This is a array as `[n_slices, image_height, image_width]`. This can be constructed using the outputs from the analysis. 
+* `search_vol` - Search volume in mm^3. 
+* `num_voxels` - Number of voxels in the search area. 
+* `fwhm` - Full Width Half Maximum you used in the images. 
+* `df` - Degrees of freedom in the anlaysis. 
+* `peak_pval` - This is the threshold used to form the clusters. 
+* `clus_th` - The cluster threshold which should be used to calcluate the significnat cluster size. ADVISED to use 0.001. 
+
+The resultant from the correction is similar in dimension to the input statistics matrix and can be directly fed into visualizing functions or saving to file functions. 
