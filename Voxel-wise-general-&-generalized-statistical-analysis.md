@@ -46,8 +46,8 @@ This is an ongoing project. Please report errors in [https://github.com/sulantha
 11. For GLM only. Select the distribution of the response (Y) variable. 
 12. Tick if you are using a mixed effects model. 
 
-##### 2.2 RFT based multiple comparison correction #####
-* When the analysis is completed, the Search Vol, Voxel Num, Degrees of freedom (DF) will be automatically filled based on the information extracted from the mask file used and the analysis design. However, the user can modify these values if need to be. **The Search Volume is calculated as Voxel Num * Step Size. **
+##### 2.2 RFT-based multiple comparison correction #####
+* When the analysis is completed, the Search Vol, Voxel Num, Degrees of freedom (DF) will be automatically filled based on the information extracted from the mask file used and the analysis design. However, the user can modify these values if need to be. **The Search Volume is calculated as Voxel Num * Step Size.**
 * Enter the Full Width Half Maximum you used in the images. This should be calculated based on the scanner parameters and the additional blurring performed on the images prior to the analysis. 
 * Cluster threshold is set at p < 0.001. This threshold will be used to calculate the significant cluster size. Initial cluster forming will be done with p < 0.05. **Currently, It is advised not to modify these values.** User will be given more ability to modify this value in a future release. 
 * The RFT corrected result will also be available to view or save in the 'Write Results' section. 
