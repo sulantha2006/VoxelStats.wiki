@@ -114,3 +114,5 @@ Both of these functions need three main arguments.
     `data = c_struct.tValues.B_nifti;`
 * `filename` - This is the name of the file the result is written to. Must follow the file type extension. 
 * `ref_file` - This is a volumetric file from where the image dimesions are taken. This MUST share the same voxel dimensions. To avoid problems, it is ADVISED to use the same mask file used in the analysis. 
+
+##### 3.3 Visualizing results #####
