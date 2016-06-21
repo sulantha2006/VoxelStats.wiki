@@ -113,6 +113,14 @@ Both of these functions need three main arguments.
 * `data` - This is the result output from the statistical analysis for ONE variable. If you need the t-statistics from variable `B_nifti`;
     `data = c_struct.tValues.B_nifti;`
 * `filename` - This is the name of the file the result is written to. Must follow the file type extension. 
-* `ref_file` - This is a volumetric file from where the image dimesions are taken. This MUST share the same voxel dimensions. To avoid problems, it is ADVISED to use the same mask file used in the analysis. 
+* `ref_file` - This is a volumetric file from where the image dimensions are taken. This MUST share the same voxel dimensions. To avoid problems, it is ADVISED to use the same mask file used in the analysis. 
 
 ##### 3.3 Visualizing results #####
+
+Visualizing using the glass brain like plot can be done using the function `VoxelStatsShowOnTemplate`. 3 arguments need to be passed to this function. 
+* The results matrix - which is the output from an analysis as above (`c_struct.tValues.B_nifti`) 
+* The template file to be overlayed on - this MUST share the same voxel dimensions. 
+* image type - which is either `nifti` or `minc`
+
+
+
