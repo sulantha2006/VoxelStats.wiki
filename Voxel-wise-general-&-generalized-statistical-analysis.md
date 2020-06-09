@@ -133,6 +133,6 @@ You can perform cluster based multiple comparisons correction using the function
 * `fwhm` - Full Width Half Maximum you used in the images. 
 * `df` - Degrees of freedom in the anlaysis. 
 * `peak_pval` - This is the threshold used to form the clusters. 
-* `clus_th` - The cluster threshold which should be used to calcluate the significnat cluster size. ADVISED to use 0.001. 
+* `clus_th` - The threshold which should be used to calculate the cluster size (p at voxel level). ADVISED to use 0.001. 
 
 The resultant from the correction is similar in dimension to the input statistics matrix and can be directly fed into visualizing functions or saving to file functions. 
