@@ -130,9 +130,9 @@ You can perform cluster based multiple comparisons correction using the function
 * `image_dims` - Image dimensions. This is a array as `[n_slices, image_height, image_width]`. This can be constructed using the outputs from the analysis. 
 * `search_vol` - Search volume in mm^3. 
 * `num_voxels` - Number of voxels in the search area. 
-* `fwhm` - Full Width Half Maximum you used in the images. 
+* `fwhm` - Full Width Half Maximum you used in the images Y. 
 * `df` - Degrees of freedom in the anlaysis. 
-* `peak_pval` - This is the threshold used to form the clusters. 
-* `clus_th` - The threshold which should be used to calculate the cluster size (p at voxel level). ADVISED to use 0.001. 
+* `peak_pval` - This is the p value used to calculate the significant cluster size. 
+* `clus_th` - The threshold which should be used to form the clusters (p at voxel level before correction). ADVISED to use 0.001. 
 
 The resultant from the correction is similar in dimension to the input statistics matrix and can be directly fed into visualizing functions or saving to file functions. 
