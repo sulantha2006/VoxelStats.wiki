@@ -50,12 +50,12 @@ This is an ongoing project. Please report errors in [https://github.com/sulantha
 * When the analysis is completed, the Search Vol, Voxel Num, Degrees of freedom (DF) will be automatically filled based on the information extracted from the mask file used and the analysis design. However, the user can modify these values if need to be. **The Search Volume is calculated as Voxel Num * Step Size.**
 * Enter the Full Width Half Maximum you used in the images. This should be calculated based on the scanner parameters and the additional blurring performed on the images prior to the analysis.  
    example:  
-      # # raw image acquisition: 3x3x3 mm  
-# #       smoothing kernel of images before stat: 4x4x4 mm  
-# #       smoothing kernel of images after stat: 7x7x7 mm  
-# #       FWHM_ind = sqrt(3^2 + 4^2) = 5  
-# #       Final FWHM = sqrt(5^2 + 7^2) = 8.6  
-# #       so enter 9 for the MCC 
+    raw image acquisition: 3x3x3 mm  
+    smoothing kernel of images before stat: 4x4x4 mm  
+    smoothing kernel of images after stat: 7x7x7 mm  
+    FWHM_ind = sqrt(3^2 + 4^2) = 5  
+    Final FWHM = sqrt(5^2 + 7^2) = 8.6  
+    so enter 9 for the MCC 
 * Cluster threshold is set at p < 0.05 after correction and initial cluster forming will be done with p < 0.001 at voxel level before correction.   **Currently, It is advised not to modify these values.** User will be given more ability to modify this value in a future release. 
 * The RFT corrected result will also be available to view or save in the 'Write Results' section. 
 
