@@ -53,7 +53,7 @@ This is an ongoing project. Please report errors in [https://github.com/sulantha
       raw image acquisition: 3x3x3 mm  
       smoothing kernel of images before stat: 4x4x4 mm  
       smoothing kernel of images after stat: 7x7x7 mm 
-      FWHM_ind = sqrt(3^2 + 4^2) = 5 
+      FWHM_ind = sqrt(3^2 + 4^2) = 5  
       Final FWHM = sqrt(5^2 + 7^2) = 8.6  so enter 9 for the MCC 
 * Cluster threshold is set at p < 0.05 after correction and initial cluster forming will be done with p < 0.001 at voxel level before correction.   **Currently, It is advised not to modify these values.** User will be given more ability to modify this value in a future release. 
 * The RFT corrected result will also be available to view or save in the 'Write Results' section. 
